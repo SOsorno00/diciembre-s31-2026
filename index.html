@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16223a">
+  <meta name="description" content="Un recuerdo para cada día de diciembre.">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <title>Nuestro diciembre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome__stars" aria-hidden="true"></div>
+      <div class="welcome__content">
+        <p class="welcome__date">Diciembre de 2026</p>
+        <h1 id="welcome-title">Nuestro diciembre</h1>
+        <p class="welcome__intro">Sé cuánto querías un calendario de Adviento. No alcancé a conseguir el que esperabas, así que quise hacerte uno que nadie más pudiera tener: 31 días de nosotros, de nuestra historia y de todo lo que amo vivir a tu lado.</p>
+        <button class="primary-button" id="enter-calendar" type="button">Abrir mi primer recuerdo</button>
+        <p class="welcome__hint" id="welcome-hint">El primer sobre se abrirá el 1 de diciembre.</p>
+      </div>
+    </section>
+
+    <section class="calendar" id="calendar" aria-labelledby="calendar-title" hidden>
+      <header class="calendar__header">
+        <p>Diciembre de 2026</p>
+        <h2 id="calendar-title">Un recuerdo para cada día</h2>
+        <p class="calendar__subtitle">Abre un sobre y vuelve por el siguiente mañana.</p>
+        <div class="next-reveal" id="next-reveal" aria-live="polite">
+          <p id="countdown-label">El primer sobre se abre en</p>
+          <div class="countdown" id="countdown" aria-label="Tiempo restante">
+            <span><strong id="countdown-days">00</strong><small>días</small></span>
+            <i aria-hidden="true">:</i>
+            <span><strong id="countdown-hours">00</strong><small>horas</small></span>
+            <i aria-hidden="true">:</i>
+            <span><strong id="countdown-minutes">00</strong><small>min</small></span>
+            <i aria-hidden="true">:</i>
+            <span><strong id="countdown-seconds">00</strong><small>seg</small></span>
+          </div>
+        </div>
+        <div class="calendar__progress" aria-live="polite">
+          <span id="progress-text">0 de 31 recuerdos abiertos</span>
+          <span class="calendar__progress-track" aria-hidden="true"><span id="progress-bar"></span></span>
+        </div>
+      </header>
+      <div class="calendar__grid" id="calendar-grid"></div>
+      <p class="calendar__footer">Hecho con amor, para volver a elegirte cada día.</p>
+    </section>
+  </main>
+
+  <dialog class="memory" id="memory-dialog" aria-labelledby="memory-title">
+    <button class="memory__close" id="close-memory" type="button" aria-label="Cerrar recuerdo">×</button>
+    <div class="memory__envelope" id="memory-envelope" aria-hidden="true">
+      <div class="memory__flap"></div>
+      <div class="memory__photo-wrap">
+        <img id="memory-photo" src="" alt="">
+      </div>
+    </div>
+    <article class="memory__letter">
+      <p class="memory__day" id="memory-day"></p>
+      <h2 id="memory-title"></h2>
+      <p id="memory-text"></p>
+      <p class="memory__signature">Tu Chaparrito</p>
+      <nav class="memory__navigation" aria-label="Navegación entre recuerdos">
+        <button id="previous-memory" type="button">Anterior</button>
+        <button id="next-memory" type="button">Siguiente</button>
+      </nav>
+    </article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js" charset="utf-8"></script>
+  <script src="app.js"></script>
+</body>
+</html>
